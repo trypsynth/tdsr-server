@@ -5,7 +5,9 @@ use std::{
 	env,
 	io::{BufRead, BufReader},
 	net::{TcpListener, TcpStream},
-	process, thread,
+	process,
+	sync::Arc,
+	thread,
 };
 
 use native_dialog::{DialogBuilder, MessageLevel};
@@ -58,9 +60,9 @@ fn parse_port_from_args() -> Option<u16> {
 fn run_tray_application() {
 	let event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
 	let proxy = event_loop.create_proxy();
-	MenuEvent::set_event_handler(Some(move |event| {
+	MenuEvent::set_event_handler(Some(Arc::new(move |event| {
 		let _ = proxy.send_event(UserEvent::MenuEvent(event));
-	}));
+	})));
 	let mut tray_icon = None;
 	let tray_menu = Menu::new();
 	let quit_item = MenuItem::new("&Quit", true, None);

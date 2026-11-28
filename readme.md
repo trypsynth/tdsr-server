@@ -20,9 +20,9 @@ Replace `SERVER_IP` with the IP address of the server, and 64111 with your custo
 The server adds an icon to the system tray. To close the server, right-click the icon and choose Quit.
 
 ## Building
-You need Rust 1.90 or later, CMake 3.24 or later, and Visual Studio's C++ build tools with ATL, which build prism. Then run `cargo build --release`, and the exe is at `target\release\tdsr-server.exe`.
+You need Rust 1.92 or later, CMake 3.24 or later, and Visual Studio's C++ build tools with ATL, which build prism. Then run `cargo build --release`, and the exe is at `target\release\tdsr-server.exe`.
 
-On macOS, you need Rust 1.90 or later, CMake 3.24 or later, and the Xcode command line tools. Run `cargo bundle`, and the app is at `target/release/TDSR Server.app`. It runs in the menu bar, with no Dock icon.
+On macOS, you need Rust 1.92 or later, CMake 3.24 or later, and the Xcode command line tools. Run `cargo bundle`, and the app is at `target/release/TDSR Server.app`. It runs in the menu bar, with no Dock icon.
 
 ## Security
 This program binds to all interfaces on port 64111. The only things it lets you do are to have it speak a string and stop speaking.

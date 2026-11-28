@@ -9,14 +9,18 @@ name = "tdsr-server"
 version.workspace = true
 edition = "2024"
 repository = "https://github.com/trypsynth/tdsr-server"
-rust-version = "1.90"
+rust-version = "1.92"
 
 [dependencies]
 native-dialog = "0.9.7"
 # Static, so prism is built into the exe and nothing has to ship beside it.
 prismer = { version = "0.1.6", features = ["static"] }
 tao = { version = "0.37.3", default-features = false }
-tray-icon = { version = "0.26.1", default-features = false }
+tray-icon = { version = "0.27.0", default-features = false }
+
+# Until tauri-apps/tray-icon#409 is released, so VoiceOver can open the tray menu.
+[patch.crates-io]
+tray-icon = { git = "https://github.com/trypsynth/tray-icon", branch = "fix/macos-accessibility-press" }
 
 [profile.release]
 strip = true
