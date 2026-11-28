@@ -7,8 +7,9 @@ use std::{
 use shipfitter::macos::MacApp;
 
 const EXECUTABLE: &str = "tdsr-server";
-// A menu bar app, so it gets no Dock icon or app menu.
-const EXTRA_PLIST: &str = "\t<key>LSUIElement</key>\n\t<true/>\n";
+// A menu bar app, so it gets no Dock icon or app menu. Without a usage description, macOS blocks
+// the Apple Events that prism sends VoiceOver, and never asks.
+const EXTRA_PLIST: &str = "\t<key>LSUIElement</key>\n\t<true/>\n\t<key>NSAppleEventsUsageDescription</key>\n\t<string>TDSR Server sends text to VoiceOver so it can speak it.</string>\n";
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().ok_or("xtask has no parent directory")?;
