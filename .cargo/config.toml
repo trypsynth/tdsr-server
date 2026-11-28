@@ -4,3 +4,8 @@ rustflags = ["-C", "target-feature=+crt-static"]
 
 [alias]
 bundle = "run --quiet --package xtask --"
+
+# prism checks for macOS 14 at runtime when built for older releases, which needs clang's runtime
+# library that rustc doesn't link. Building for 14 and later makes the check a compile time one.
+[env]
+MACOSX_DEPLOYMENT_TARGET = "14.0"
