@@ -58,7 +58,14 @@ fn parse_port_from_args() -> Option<u16> {
 }
 
 fn run_tray_application() {
-	let event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
+	#[cfg_attr(not(target_os = "macos"), allow(unused_mut))]
+	let mut event_loop = EventLoopBuilder::<UserEvent>::with_user_event().build();
+	// tao makes the app a regular one at launch, overriding LSUIElement, so it would show in Command-Tab.
+	#[cfg(target_os = "macos")]
+	tao::platform::macos::EventLoopExtMacOS::set_activation_policy(
+		&mut event_loop,
+		tao::platform::macos::ActivationPolicy::Accessory,
+	);
 	let proxy = event_loop.create_proxy();
 	MenuEvent::set_event_handler(Some(Arc::new(move |event| {
 		let _ = proxy.send_event(UserEvent::MenuEvent(event));
