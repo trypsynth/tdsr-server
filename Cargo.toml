@@ -1,6 +1,12 @@
+[workspace]
+members = ["xtask"]
+
+[workspace.package]
+version = "0.2.0"
+
 [package]
 name = "tdsr-server"
-version = "0.2.0"
+version.workspace = true
 edition = "2024"
 repository = "https://github.com/trypsynth/tdsr-server"
 rust-version = "1.90"

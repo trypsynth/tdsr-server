@@ -75,6 +75,8 @@ fn run_tray_application() {
 				tray_icon = match TrayIconBuilder::new()
 					.with_menu(Box::new(tray_menu.clone()))
 					.with_tooltip("TDSR Server")
+					// Windows ignores this, but on macOS a status item with no icon or title is invisible.
+					.with_title("TDSR")
 					.build()
 				{
 					Ok(icon) => Some(icon),

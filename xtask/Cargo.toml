@@ -1,0 +1,8 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition = "2024"
+publish = false
+
+[dependencies]
+shipfitter = "0.2.6"
